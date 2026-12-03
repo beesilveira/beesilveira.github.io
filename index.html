@@ -12,6 +12,14 @@
     --shadow-soft: 0 12px 32px rgba(45, 24, 54, 0.08);
   }
 
+  /* Remove margens/paddings externos que criam borda branca */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: var(--bg-lilac-light) !important;
+    overflow-x: hidden;
+  }
+
   .portfolio-root * {
     margin: 0;
     padding: 0;
@@ -24,7 +32,10 @@
     color: var(--purple-dark);
     line-height: 1.6;
     overflow-x: hidden;
-    width: 100%;
+    width: 100vw;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   /* Hero Section */
@@ -323,8 +334,9 @@
     background: linear-gradient(135deg, #2D1836 0%, #432250 100%);
     color: var(--white);
     text-align: center;
-    padding: 3.5rem 5% 3rem;
+    padding: 3.5rem 5% 4rem;
     margin-top: 2rem;
+    width: 100%;
   }
 
   .portfolio-root footer h2 {
@@ -364,13 +376,13 @@
     border-color: var(--pink-accent);
   }
 
-  /* Tooltip para o botão de E-mail */
+  /* Tooltip abaixo do botão de E-mail */
   .portfolio-root .has-tooltip::before {
     content: attr(data-tooltip);
     position: absolute;
-    bottom: calc(100% + 10px);
+    top: calc(100% + 10px);
     left: 50%;
-    transform: translateX(-50%) translateY(6px);
+    transform: translateX(-50%) translateY(-6px);
     background: var(--white);
     color: var(--purple-dark);
     font-size: 0.85rem;
@@ -389,12 +401,12 @@
   .portfolio-root .has-tooltip::after {
     content: "";
     position: absolute;
-    bottom: calc(100% + 4px);
+    top: calc(100% + 4px);
     left: 50%;
-    transform: translateX(-50%) translateY(6px);
-    border-width: 6px 6px 0 6px;
+    transform: translateX(-50%) translateY(-6px);
+    border-width: 0 6px 6px 6px;
     border-style: solid;
-    border-color: var(--white) transparent transparent transparent;
+    border-color: transparent transparent var(--white) transparent;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
